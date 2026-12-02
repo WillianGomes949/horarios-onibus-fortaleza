@@ -98,7 +98,7 @@ export default function BusScheduleApp() {
           fill
           priority
           quality={85}
-          className="object-cover opacity-15 mix-blend-multiply"
+          className="object-cover mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-bg-page/85" />
       </div>
