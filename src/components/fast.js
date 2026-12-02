@@ -20,7 +20,7 @@ export function MarqueeComponent() {
                     .
                 </p>
                 <p className="text-xs md:text-sm font-medium text-text-muted mx-10 tracking-wide">
-                    Projeto independente para consulta rápida de itinerários e tabelas horárias.
+                    Projeto independente para consulta rápida de tabelas e horários.
                 </p>
             </Marquee>
         </div>
