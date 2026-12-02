@@ -19,6 +19,10 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  themeColor: "#FBE6D1",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
@@ -29,10 +33,10 @@ export default function RootLayout({ children }) {
           content="/icons/icon-144x144.png"
         />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="msapplication-TileColor" content="#ff6b00" />
+        <meta name="msapplication-TileColor" content="#F15A22" />
       </head>
       <body
-        className={`${poppins.variable} antialiased text-[var(--text-main)] traccking-wide`}
+        className={`${poppins.variable} font-sans antialiased bg-bg-page text-text-main tracking-wide`}
       >
         {children}
       </body>

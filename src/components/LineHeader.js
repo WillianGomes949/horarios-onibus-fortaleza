@@ -48,10 +48,10 @@ const LineHeader = ({ linhaSelecionada, dados }) => {
   if (horariosExtremos.length === 0) return null;
 
   return (
-    <section>
-      <div className="flex items-center gap-2 py-6">
-        <RiMapPinTimeLine className="text-[var(--text-muted)]" size={24} />
-        <h3 className="text-lg font-bold text-[var(--text-main)]">
+    <section className="space-y-4">
+      <div className="flex items-center gap-2">
+        <RiMapPinTimeLine className="text-secondary" size={22} />
+        <h3 className="text-lg font-bold text-text-main">
           Funcionamento da Linha
         </h3>
       </div>
@@ -60,25 +60,32 @@ const LineHeader = ({ linhaSelecionada, dados }) => {
         {horariosExtremos.map((extremo, index) => (
           <div
             key={index}
-            className="bg-[var(--bg-input)] rounded-[var(--radius)] p-4 border-l-4 border-[var(--primary)] hover:brightness-110 transition-all"
+            className="bg-bg-input/60 rounded-radius p-4 border border-border border-l-4 border-l-secondary"
           >
-            <h3 className="font-semibold text-[var(--text-main)] text-sm mb-3 uppercase tracking-wide truncate" title={extremo.posto}>
+            <h4
+              className="font-bold text-text-main text-xs mb-3 uppercase tracking-wider truncate"
+              title={extremo.posto}
+            >
               {extremo.posto}
-            </h3>
+            </h4>
 
-            <div className="flex justify-between items-center px-2">
+            <div className="flex justify-around items-center">
               <div className="text-center">
-                <span className="block text-xs text-[var(--text-muted)] uppercase font-medium mb-1">Início</span>
-                <span className="block text-3xl font-bold text-[var(--text-main)] tracking-tight">
+                <span className="block text-[11px] text-text-muted uppercase font-semibold mb-0.5">
+                  Primeira Saída
+                </span>
+                <span className="block text-2xl md:text-3xl font-bold text-text-main tracking-tight font-mono">
                   {extremo.primeiroHorario}
                 </span>
               </div>
 
-              <div className="h-8 w-px bg-[var(--border)]"></div>
+              <div className="h-10 w-px bg-border"></div>
 
               <div className="text-center">
-                <span className="block text-xs text-[var(--text-muted)] uppercase font-medium mb-1">Fim</span>
-                <span className="block text-3xl font-bold text-[var(--text-main)] tracking-tight">
+                <span className="block text-[11px] text-text-muted uppercase font-semibold mb-0.5">
+                  Última Saída
+                </span>
+                <span className="block text-2xl md:text-3xl font-bold text-text-main tracking-tight font-mono">
                   {extremo.ultimoHorario}
                 </span>
               </div>

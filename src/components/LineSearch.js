@@ -11,14 +11,10 @@ const LineSearch = ({
   onFocus,
   onBlur,
 }) => {
-  // 1. Cria a referência para manipular o input diretamente
   const inputRef = useRef(null);
 
   const handleSelection = (linhaItem) => {
-    // Chama a função original de seleção
     onSelecionarLinha(linhaItem);
-    
-    // Remove o foco do input, fechando o teclado virtual em mobile
     if (inputRef.current) {
       inputRef.current.blur();
     }
@@ -28,15 +24,15 @@ const LineSearch = ({
     <div className="relative w-full">
       <label
         htmlFor="linha-onibus"
-        className="text-xs font-bold text-[var(--text-muted)] tracking-wider mb-2 ml-1 flex items-center gap-1"
+        className="text-xs font-bold text-text-muted tracking-wider mb-2 ml-1 flex items-center gap-1"
       >
-        <RiBusLine size={14} />
+        <RiBusLine size={14} className="text-primary" />
         Escolha sua linha
       </label>
-      
+
       <div className="relative">
         <input
-          ref={inputRef} // 2. Conecta a referência ao elemento DOM
+          ref={inputRef}
           id="linha-onibus"
           type="text"
           value={linha}
@@ -44,40 +40,43 @@ const LineSearch = ({
           onFocus={onFocus}
           onBlur={onBlur}
           disabled={loadingLinhas}
-          placeholder={loadingLinhas ? "Carregando linhas..." : "Ex: 026, Antônio Bezerra..."}
-          className="w-full h-14 pl-4 pr-10 bg-[var(--bg-input)] text-[var(--text-main)] rounded-[var(--radius)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)] transition-all duration-300 text-lg shadow-sm placeholder-[var(--text-muted)]/50"
+          placeholder={
+            loadingLinhas
+              ? "Carregando linhas..."
+              : "Ex: 026, Antônio Bezerra..."
+          }
+          className="w-full h-14 pl-4 pr-11 bg-bg-input text-text-main font-medium rounded-radius border border-border focus:outline-none focus:border-primary transition-colors text-base placeholder:text-text-muted/60"
         />
-        
-        <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
-            {loadingLinhas ? (
-                <RiLoader5Fill className="animate-spin text-[var(--primary)]" size={24} />
-            ) : (
-                <RiSearchLine size={24} />
-            )}
+
+        <div className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted">
+          {loadingLinhas ? (
+            <RiLoader5Fill className="animate-spin text-primary" size={22} />
+          ) : (
+            <RiSearchLine size={22} />
+          )}
         </div>
       </div>
 
-      {/* Sugestões de Linhas (Dropdown) */}
+      {/* Sugestões de Linhas (Dropdown Flat) */}
       {mostrarSugestoes && linhasFiltradas.length > 0 && (
-        <div className="absolute z-50 w-full mt-2 bg-[#1E1E23] border border-[var(--border)] rounded-[var(--radius)] shadow-2xl max-h-[60vh] overflow-y-auto custom-scrollbar backdrop-blur-md">
+        <div className="absolute z-50 w-full mt-2 bg-bg-card border-2 border-border rounded-radius max-h-[60vh] overflow-y-auto">
           {linhasFiltradas.map((linhaItem) => (
             <div
               key={linhaItem.numero}
-              className="p-4 hover:bg-[var(--text-main)]/5 cursor-pointer border-b border-[var(--border)] last:border-b-0 transition-colors duration-150 active:bg-[var(--text-main)]/10"
-              // 3. Usa o handler que seleciona E remove o foco
-              onMouseDown={() => handleSelection(linhaItem)} 
+              className="p-3.5 hover:bg-bg-input/70 cursor-pointer border-b border-border last:border-b-0 transition-colors active:bg-bg-input"
+              onMouseDown={() => handleSelection(linhaItem)}
             >
               <div className="flex items-center gap-3">
-                <span className="bg-[var(--primary)]/20 text-[var(--primary)] font-bold px-2 py-1 rounded text-sm min-w-14 text-center border border-[var(--primary)]/20">
-                    {linhaItem.numero}
+                <span className="bg-primary text-white font-bold px-2.5 py-1 rounded-lg text-sm min-w-14 text-center">
+                  {linhaItem.numero}
                 </span>
                 <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-[var(--text-main)] truncate">
-                        {linhaItem.nome}
-                    </p>
-                    <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
-                        {linhaItem.tipoLinha}
-                    </p>
+                  <p className="font-semibold text-text-main text-sm md:text-base truncate">
+                    {linhaItem.nome}
+                  </p>
+                  <p className="text-xs text-text-muted truncate mt-0.5">
+                    {linhaItem.tipoLinha}
+                  </p>
                 </div>
               </div>
             </div>

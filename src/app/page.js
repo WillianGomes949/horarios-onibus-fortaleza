@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image"; // Importando o componente Image
+import Image from "next/image";
 import { buscarLinhas, buscarHorarios } from "@/services/api";
-import { RiBusFill } from "@remixicon/react";
+import { RiBusFill, RiMapPin2Line } from "@remixicon/react";
 import ResultsSection from "@/components/ResultsSection";
 import SearchForm from "@/components/SearchForm";
 import NetworkStatus from "@/components/NetworkStatus";
@@ -24,7 +24,6 @@ export default function BusScheduleApp() {
     return today.toISOString().split("T")[0];
   });
 
-  // Buscar lista de linhas ao carregar
   useEffect(() => {
     const carregarLinhas = async () => {
       setLoadingLinhas(true);
@@ -62,10 +61,10 @@ export default function BusScheduleApp() {
       if (linhaInfo) {
         setLinhaSelecionada(linhaInfo);
       } else {
-        // Encontra a linha selecionada para mostrar o nome
-        // Correção para aceitar "026" e "26" na busca
         const linhaEncontrada = linhas.find(
-          (l) => l.numero.toString() === linhaNumero || parseInt(l.numero) === parseInt(linhaNumero)
+          (l) =>
+            l.numero.toString() === linhaNumero ||
+            parseInt(l.numero) === parseInt(linhaNumero)
         );
         setLinhaSelecionada(linhaEncontrada);
       }
@@ -90,83 +89,106 @@ export default function BusScheduleApp() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <main className="flex justify-center items-center min-h-screen font-sans p-2 relative">
-
-      {/* Background com Next/Image */}
-      <div className="fixed inset-0 -z-10">
+    <main className="flex flex-col justify-center items-center min-h-screen px-3 py-6 md:py-10 relative">
+      {/* Background sutil com textura do mapa */}
+      <div className="fixed inset-0 -z-10 pointer-events-none">
         <Image
           src="/images/fortalezaMap.webp"
-          alt="Mapa de Fortaleza Background"
+          alt="Mapa de Fortaleza"
           fill
           priority
-          quality={100}
-          className="object-cover opacity-60"
+          quality={85}
+          className="object-cover opacity-15 mix-blend-multiply"
         />
-        {/* Overlay Escuro para legibilidade */}
-        <div className="absolute inset-0 bg-black/80" />
+        <div className="absolute inset-0 bg-bg-page/85" />
       </div>
 
       <NetworkStatus />
 
-      {/* Card Principal com o tema Dark Premium */}
-      <div className="w-full max-w-4xl bg-[var(--bg-card)]/60 border border-[var(--border)]  rounded-[var(--radius)] shadow-2xl p-4 lg:p-8 space-y-6 backdrop-blur-xs">
+      {/* Container Principal - Flat Design */}
+      <div className="w-full max-w-4xl bg-bg-card border-2 border-border rounded-radius p-5 md:p-8 space-y-6">
 
         {/* Cabeçalho */}
-        <div className="text-center mb-8">
-          <h1 className="text-xl md:text-3xl font-bold text-[var(--text-main)] flex gap-2 items-center justify-center">
-            <div className="flex items-center justify-center gap-4">
-              <span className="bg-[var(--bg-input)] p-4 rounded-full border border-[var(--border)]">
-                <RiBusFill size={40} className="text-[var(--primary)]" />
-              </span>
-              <span>Horários de Ônibus Fortaleza</span>
-            </div>
-          </h1>
-          <p className="text-[var(--text-muted)]">
-            Veja os horários atualizados das linhas de ônibus.
+        <header className="flex flex-col items-center text-center border-b border-border pb-6">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/15 text-secondary text-xs font-semibold uppercase tracking-wider mb-4">
+            <RiMapPin2Line size={14} />
+            <span>Transporte Urbano • Fortaleza</span>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <span className="bg-primary text-white p-3 rounded-xl">
+              <RiBusFill size={32} />
+            </span>
+            <h1 className="text-2xl md:text-3xl font-bold text-text-main tracking-tight">
+              Horários de Ônibus
+            </h1>
+          </div>
+
+          <p className="text-sm md:text-base text-text-muted mt-2 max-w-md">
+            Consulte rapidamente a programação oficial das linhas e planeje seu trajeto.
           </p>
-        </div>
+        </header>
 
         {/* Formulário de Busca */}
-        <SearchForm
-          linha={linha}
-          data={data}
-          linhas={linhas}
-          loading={loading}
-          loadingLinhas={loadingLinhas}
-          onLinhaChange={setLinha}
-          onDataChange={setData}
-          onBuscarHorarios={handleBuscarHorarios}
-          onSelecionarLinha={handleSelecionarLinha}
-        />
-
-        <div className="flex justify-between items-center">
-          <DownloadPDF
-            dados={dados}
-            linhaSelecionada={linhaSelecionada}
+        <section aria-label="Formulário de busca de linhas">
+          <SearchForm
+            linha={linha}
             data={data}
+            linhas={linhas}
+            loading={loading}
+            loadingLinhas={loadingLinhas}
+            onLinhaChange={setLinha}
+            onDataChange={setData}
+            onBuscarHorarios={handleBuscarHorarios}
+            onSelecionarLinha={handleSelecionarLinha}
           />
-        </div>
+        </section>
+
+        {/* Barra de Ação (Exportar PDF) */}
+        {dados && dados.length > 0 && (
+          <div className="flex justify-end pt-2">
+            <DownloadPDF
+              dados={dados}
+              linhaSelecionada={linhaSelecionada}
+              data={data}
+            />
+          </div>
+        )}
 
         {/* Seção de Resultados */}
-        <ResultsSection
-          dados={dados}
-          loading={loading}
-          error={error}
-          linhaSelecionada={linhaSelecionada}
-        />
-
-        {/* Clima */}
-        <section>
-          <Clima />
+        <section aria-live="polite">
+          <ResultsSection
+            dados={dados}
+            loading={loading}
+            error={error}
+            linhaSelecionada={linhaSelecionada}
+          />
         </section>
 
-        <section>
-          <MarqueeComponent />
-        </section>
+        {/* Informações Complementares (Clima e Avisos) */}
+        <div className="pt-4 border-t border-border space-y-4">
+          <section aria-label="Previsão do tempo">
+            <Clima />
+          </section>
 
-        <div className="text-center text-sm text-[var(--text-muted)] mt-4">
-          <a href="https://www.williangomesdev.com/" target="_blank" className="hover:text-[var(--primary)] transition-colors">Willian Gomes</a> &copy; {currentYear}
+          <section aria-label="Avisos rápidos">
+            <MarqueeComponent />
+          </section>
         </div>
+
+        {/* Rodapé */}
+        <footer className="text-center text-xs text-text-muted pt-2">
+          Desenvolvido por{" "}
+          <a
+            href="https://www.williangomesdev.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-accent hover:text-primary underline underline-offset-4 transition-colors"
+          >
+            Willian Gomes
+          </a>{" "}
+          &copy; {currentYear}
+        </footer>
       </div>
     </main>
   );

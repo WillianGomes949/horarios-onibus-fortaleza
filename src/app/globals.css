@@ -16,23 +16,31 @@ body {
 }
 
 @theme {
-  /* Paleta Dark Premium */
-  --primary: #ff6b00;
-  --primary-hover: #ff8b33;
-  --primary-glow: rgba(255, 107, 0, 0.4);
+  /* Cores - Geram classes diretas como bg-primary, text-text-main, border-border */
+  --color-primary: #F15A22;
+  --color-primary-hover: #d94b16;
+  --color-secondary: #009889;
+  --color-accent: #00A2CE;
 
-  --bg-dark: #0f0f11;
-  --bg-card: rgba(30, 30, 35, 0.7);
-  --bg-input: rgba(0, 0, 0, 0.3);
+  --color-bg-page: #FBE6D1;
+  --color-bg-card: #FFF9F2;
+  --color-bg-input: #F3D8BE;
 
-  --text-main: #f2f2f2;
-  --text-muted: #a0a0a5;
+  --color-text-main: #4A3222;
+  --color-text-muted: #7C5655;
 
-  --border: rgba(255, 255, 255, 0.08);
-  --border-focus: var(--primary);
+  --color-border: rgba(124, 86, 51, 0.22);
+  --color-border-focus: #F15A22;
 
-  --radius: 16px;
-  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --color-danger: #E65747;
+  --color-success: #90DCCA;
+  --color-alert: #F5C46B;
+
+  /* Bordas - Gera a classe rounded-radius */
+  --radius-radius: 14px;
+
+  /* Transição customizada */
+  --transition-default: all 0.2s ease-in-out;
 }
 
 /* Chrome, Edge and Safari */

@@ -3,14 +3,16 @@ import React from "react";
 
 const ErrorMessage = ({ message }) => {
   return (
-    <div className="flex justify-center gap-4 items-center bg-red-500/10 border border-red-500/20 text-[var(--text-main)] p-4 rounded-[var(--radius)] text-center backdrop-blur-sm">
-      <div className="font-semibold text-center text-red-500">
-        <RiSpam2Line size={30}/>
+    <div className="flex items-center gap-3.5 bg-red-600/10 border border-red-600/30 text-text-main p-4 rounded-radius">
+      <div className="text-danger shrink-0">
+        <RiSpam2Line size={28} />
       </div>
 
       <div className="text-left">
-        <p className="font-bold text-red-500 text-sm uppercase tracking-wide">Ocorreu um erro</p>
-        <p className="text-[var(--text-muted)] text-sm">{message}</p>
+        <p className="font-bold text-danger/80 text-xs uppercase tracking-wider">
+          Ocorreu um erro
+        </p>
+        <p className="text-text-main text-sm mt-0.5">{message}</p>
       </div>
     </div>
   );

@@ -29,7 +29,8 @@ export const buscarClima = async () => {
   }
   return await response.json();
 };
-// Adicione esta função
+
+
 export async function buscarItinerario(numeroLinha) {
   const response = await fetch(`/api/itinerario/${numeroLinha}`);
 
@@ -40,8 +41,6 @@ export async function buscarItinerario(numeroLinha) {
 
   return response.json();
 }
-
-
 
 // Função auxiliar para converter logId em coordenadas
 // Você pode expandir este mapeamento com dados reais

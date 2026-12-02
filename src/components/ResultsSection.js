@@ -1,5 +1,5 @@
+// ResultsSection.js
 import React from "react";
-import LineHeader from "./LineHeader";
 import LoadingSpinner from "./LoadingSpinner";
 import ErrorMessage from "./ErrorMessage";
 import HorariosTable from "./HorariosTable";
@@ -7,38 +7,34 @@ import EmptyState from "./EmptyState";
 
 const ResultsSection = ({ dados, loading, error, linhaSelecionada }) => {
   return (
-    <div className="w-full transition-all duration-300 ease-in-out">
-      {/* Estado Inicial */}
+    <div className="w-full">
       {!dados && !loading && !error && (
-        <div className="mt-8 animate-fade-in">
-            <EmptyState type="initial" />
+        <div className="mt-4">
+          <EmptyState type="initial" />
         </div>
       )}
 
-      {/* Erro */}
       {error && (
-         <div className="mt-6 animate-pulse">
-            <ErrorMessage message={error} />
-         </div>
-      )}
-
-      {/* Carregando */}
-      {loading && (
-        <div className="py-12 flex justify-center">
-            <LoadingSpinner />
+        <div className="mt-4">
+          <ErrorMessage message={error} />
         </div>
       )}
 
-      {/* Conteúdo Principal */}
+      {loading && (
+        <div className="py-8 flex justify-center">
+          <LoadingSpinner />
+        </div>
+      )}
+
       {dados && !loading && (
         <>
-            {dados.length > 0 ? (
-                <div className="animate-fade-in flex flex-col gap-6 mt-6">
-                    <HorariosTable dados={dados} linhaSelecionada={linhaSelecionada} />
-                </div>
-            ) : (
-                <EmptyState type="noResults" />
-            )}
+          {dados.length > 0 ? (
+            <div className="flex flex-col gap-6 mt-2">
+              <HorariosTable dados={dados} linhaSelecionada={linhaSelecionada} />
+            </div>
+          ) : (
+            <EmptyState type="noResults" />
+          )}
         </>
       )}
     </div>

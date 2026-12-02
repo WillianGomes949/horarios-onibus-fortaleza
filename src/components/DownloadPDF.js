@@ -112,7 +112,7 @@ const DownloadPDF = ({ dados, linhaSelecionada, data }) => {
   return (
     <button
       onClick={gerarPDF}
-      className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-50 border-none bg-red-500 border hover:bg-lime-400 rounded-[var(--radius)] transition-all duration-400 shadow-sm group cursor-pointer hover:text-gray-700"
+      className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-50 border-none bg-red-500 border hover:bg-lime-400 rounded-radius transition-all duration-400 shadow-sm group cursor-pointer hover:text-gray-700"
     >
       <RiFileDownloadLine size={18}/>
       <span>Salvar PDF</span>

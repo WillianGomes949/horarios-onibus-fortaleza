@@ -6,18 +6,18 @@ const DatePicker = ({ data, onDataChange }) => {
     <div className="w-full">
       <label
         htmlFor="data-consulta"
-        className="text-xs font-bold text-[var(--text-muted)] tracking-wider mb-2 ml-1 flex items-center gap-1"
+        className="text-xs font-bold text-text-muted tracking-wider mb-2 ml-1 flex items-center gap-1"
       >
-        <RiCalendarEventLine size={14} />
-        Escolha a data...
+        <RiCalendarEventLine size={14} className="text-primary" />
+        Escolha a data
       </label>
       <input
         id="data-consulta"
         type="date"
         value={data}
         onChange={(e) => onDataChange(e.target.value)}
-        className="w-full h-14 px-4 bg-[var(--bg-input)] text-[var(--text-muted)] rounded-[var(--radius)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)] transition-all duration-300 text-lg shadow-sm cursor-pointer placeholder-[var(--text-muted)] color-scheme-dark"
-        style={{ colorScheme: "dark" }} // Força o ícone do calendário a ficar claro
+        className="w-full h-14 px-4 bg-bg-input text-text-main font-medium rounded-radius border border-border focus:outline-none focus:border-primary transition-colors text-base cursor-pointer"
+        style={{ colorScheme: "light" }}
       />
     </div>
   );

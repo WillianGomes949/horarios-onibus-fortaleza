@@ -1,38 +1,32 @@
 import React, { useState, useEffect } from "react";
-import dynamic from 'next/dynamic'; // Importação do dynamic para o Mapa
+import dynamic from "next/dynamic";
 import {
   RiArrowDownSLine,
   RiArrowUpSLine,
   RiWheelchairFill,
   RiTimeLine,
   RiTimerFlashLine,
-  RiMapPin2Line, // Ícone para o mapa
-  RiExchangeLine // Ícone para troca de sentido
+  RiMapPin2Line,
 } from "@remixicon/react";
 import LineHeader from "./LineHeader";
 
-// --- IMPORTAÇÃO DINÂMICA DO MAPA (Vindo da page.js) ---
-const MapaOnibus = dynamic(() => import('./MapaOnibus'), {
+const MapaOnibus = dynamic(() => import("./MapaOnibus"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[400px] bg-[var(--bg-input)] animate-pulse rounded-2xl flex flex-col items-center justify-center text-[var(--text-muted)] gap-3 border border-dashed border-[var(--border)]">
-      <div className="w-10 h-10 border-4 border-[var(--primary)] border-t-transparent rounded-full animate-spin"></div>
+    <div className="w-full h-[400px] bg-bg-input animate-pulse rounded-radius flex flex-col items-center justify-center text-text-muted gap-3 border border-dashed border-border">
+      <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
       <span className="text-sm font-medium">Carregando mapa...</span>
     </div>
-  )
+  ),
 });
 
 const HorariosTable = ({ dados, linhaSelecionada }) => {
-  // States da Tabela
   const [tabelasVisiveis, setTabelasVisiveis] = useState({});
   const [proximosHorarios, setProximosHorarios] = useState([]);
-
-  // States do Mapa (Vindos da page.js)
   const [geoJsonData, setGeoJsonData] = useState(null);
   const [sentidoMapa, setSentidoMapa] = useState("Ida");
   const [loadingMap, setLoadingMap] = useState(true);
 
-  // 1. Lógica dos Horários (Existente)
   useEffect(() => {
     if (!dados || dados.length === 0) return;
 
@@ -64,15 +58,14 @@ const HorariosTable = ({ dados, linhaSelecionada }) => {
     setProximosHorarios(horariosFuturos);
   }, [dados]);
 
-  // 2. Lógica de Carregamento do Mapa (Vinda da page.js)
   useEffect(() => {
-    fetch('/mergedfile.geojson')
-      .then(res => res.json())
-      .then(data => {
+    fetch("/mergedfile.geojson")
+      .then((res) => res.json())
+      .then((data) => {
         setGeoJsonData(data);
         setLoadingMap(false);
       })
-      .catch(err => {
+      .catch((err) => {
         console.error("Erro ao carregar rotas do mapa:", err);
         setLoadingMap(false);
       });
@@ -88,60 +81,66 @@ const HorariosTable = ({ dados, linhaSelecionada }) => {
   if (!dados || dados.length === 0) return null;
 
   const linhaSafe = linhaSelecionada || {
-    numero: '?',
-    nome: 'Linha não identificada',
-    tipoLinha: 'Urbano'
+    numero: "?",
+    nome: "Linha não identificada",
+    tipoLinha: "Urbano",
   };
 
   return (
-    <div className="space-y-8 animate-fade-in py-6">
+    <div className="space-y-8 py-2">
       {/* Cabeçalho da Linha */}
-      <div className="text-center bg-[var(--bg-card)] p-4 rounded-[var(--radius)] shadow-lg border border-[var(--border)]">
-        <h2 className="text-2xl font-black text-[var(--primary)] tracking-tight">
-          {linhaSafe.numero}
-        </h2>
-        <p className="text-sm font-medium text-[var(--text-main)] mt-1 uppercase">
-          {linhaSafe.nome}
-        </p>
-        <span className="inline-block mt-3 px-3 py-1 bg-[var(--primary-glow)] text-[var(--primary)] text-xs font-bold rounded-full border border-[var(--primary)]/30">
+      <div className="text-center bg-bg-input/50 p-5 rounded-radius border border-border">
+        <span className="inline-block px-3 py-1 bg-secondary/15 text-secondary text-xs font-bold uppercase tracking-wider rounded-full mb-2">
           {linhaSafe.tipoLinha}
         </span>
+        <h2 className="text-3xl font-black text-primary tracking-tight">
+          {linhaSafe.numero}
+        </h2>
+        <p className="text-sm md:text-base font-semibold text-text-main mt-1 uppercase">
+          {linhaSafe.nome}
+        </p>
       </div>
 
       {/* Próximos Horários (Cards de Destaque) */}
       {proximosHorarios.length > 0 && (
-        <div className="space-y-3 py-6">
-          <div className="flex items-center gap-2 mb-6">
-            <RiTimerFlashLine className="text-[var(--primary)]" size={24} />
-            <h3 className="text-lg font-bold text-[var(--text-main)]">
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
+            <RiTimerFlashLine className="text-primary" size={22} />
+            <h3 className="text-lg font-bold text-text-main">
               Próximas Saídas
             </h3>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {proximosHorarios.map((horario, index) => {
               const isFirst = index === 0;
               return (
                 <div
                   key={index}
-                  className={`relative p-3 rounded-[var(--radius)] border flex flex-col justify-between min-h-[110px] transition-all duration-300 ${isFirst
-                    ? "bg-[var(--primary)] text-[var(--text-main)] border-[var(--primary)] shadow-lg shadow-[var(--primary)]/20"
-                    : "bg-[var(--bg-input)] text-[var(--text-muted)] border-[var(--border)]"
+                  className={`relative p-3.5 rounded-radius border flex flex-col justify-between min-h-[115px] transition-colors ${isFirst
+                      ? "bg-primary text-white border-primary"
+                      : "bg-bg-input/60 text-text-main border-border"
                     }`}
                 >
                   {isFirst && (
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--text-main)] opacity-50"></span>
-                      <span className="relative inline-flex rounded-full h-4 w-4 bg-[var(--text-main)]"></span>
+                    <span className="absolute top-2.5 right-2.5 flex h-2.5 w-2.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
                     </span>
                   )}
-                  <div className={`text-xs font-medium truncate pr-2 ${isFirst ? 'text-[var(--text-main)]/90' : 'text-[var(--text-muted)]'}`}>
+                  <div
+                    className={`text-xs font-semibold truncate pr-4 ${isFirst ? "text-white/90" : "text-text-muted"
+                      }`}
+                  >
                     {horario.posto}
                   </div>
-                  <div className={`text-3xl font-bold tracking-tighter my-1 ${isFirst ? 'text-[var(--text-main)]' : 'text-[var(--text-main)]'}`}>
+                  <div className="text-3xl font-bold tracking-tight my-1 font-mono">
                     {horario.horario}
                   </div>
-                  <div className={`flex items-center justify-between text-xs ${isFirst ? 'text-[var(--text-main)]/80' : 'text-[var(--text-muted)]'}`}>
+                  <div
+                    className={`flex items-center justify-between text-xs font-medium ${isFirst ? "text-white/90" : "text-text-muted"
+                      }`}
+                  >
                     <span>Tab: {horario.tabela}</span>
                     {horario.acessivel && <RiWheelchairFill size={16} />}
                   </div>
@@ -156,10 +155,10 @@ const HorariosTable = ({ dados, linhaSelecionada }) => {
       <LineHeader linhaSelecionada={linhaSafe} dados={dados} />
 
       {/* Tabelas Completas (Acordeão) */}
-      <div className="space-y-4 py-6">
-        <div className="flex items-center gap-2 px-1 mb-6">
-          <RiTimeLine className="text-[var(--text-muted)]" size={24} />
-          <h3 className="text-lg font-bold text-[var(--text-main)]">
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <RiTimeLine className="text-primary" size={22} />
+          <h3 className="text-lg font-bold text-text-main">
             Quadro Completo
           </h3>
         </div>
@@ -168,30 +167,37 @@ const HorariosTable = ({ dados, linhaSelecionada }) => {
           {dados.map((posto, index) => (
             <div
               key={index}
-              className="bg-[var(--bg-card)] rounded-[var(--radius)] overflow-hidden border border-[var(--border)] shadow-sm"
+              className="bg-bg-card rounded-radius overflow-hidden border border-border"
             >
               <button
+                type="button"
                 onClick={() => toggleTabela(index)}
-                className="w-full p-4 flex items-center justify-between hover:bg-[var(--text-main)]/5 transition-colors"
+                className="w-full p-4 flex items-center justify-between hover:bg-bg-input/50 transition-colors cursor-pointer"
               >
                 <div className="text-left overflow-hidden">
-                  <span className="text-xs text-[var(--text-muted)] uppercase font-bold tracking-wider">Saída de</span>
-                  <h4 className="font-semibold text-[var(--text-main)] truncate pr-4">
+                  <span className="text-[11px] text-text-muted uppercase font-bold tracking-wider">
+                    Saída de
+                  </span>
+                  <h4 className="font-bold text-text-main truncate pr-4">
                     {posto.postoControle}
                   </h4>
                 </div>
-                <div className="text-[var(--primary)]">
-                  {tabelasVisiveis[index] ? <RiArrowUpSLine size={24} /> : <RiArrowDownSLine size={24} />}
+                <div className="text-primary bg-primary/10 p-1.5 rounded-lg">
+                  {tabelasVisiveis[index] ? (
+                    <RiArrowUpSLine size={22} />
+                  ) : (
+                    <RiArrowDownSLine size={22} />
+                  )}
                 </div>
               </button>
 
               {tabelasVisiveis[index] && (
-                <div className="p-4 bg-black/20 border-t border-[var(--border)] max-h-96 overflow-y-auto">
-                  <div className="grid grid-cols-4 sm:grid-cols-5 gap-3">
+                <div className="p-4 bg-bg-page/50 border-t border-border max-h-96 overflow-y-auto">
+                  <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
                     {posto.horarios.map((horario, hIndex) => (
                       <div
                         key={hIndex}
-                        className="bg-[var(--bg-input)] text-[var(--text-main)] border border-[var(--border)] rounded py-2 text-center font-mono font-bold text-base hover:bg-[var(--primary)] hover:border-[var(--primary)] hover:text-[var(--text-main)] transition-all cursor-default"
+                        className="bg-bg-card text-text-main border border-border rounded-lg py-2 text-center font-mono font-bold text-sm hover:bg-primary hover:border-primary hover:text-white transition-colors cursor-default"
                       >
                         {horario.horario}
                       </div>
@@ -204,51 +210,49 @@ const HorariosTable = ({ dados, linhaSelecionada }) => {
         </div>
       </div>
 
-      {/* --- SEÇÃO DO MAPA (Integrada) --- */}
-      <div className="space-y-4 pb-8">
-        <div className="flex items-center justify-between px-1 mb-4">
-          <div className="flex items-center gap-2">
-            <RiMapPin2Line className="text-[var(--primary)]" size={24} />
-            <h3 className="text-lg font-bold text-[var(--text-main)]">
-              Mapa do Trajeto
-            </h3>
-          </div>
+      {/* Seção do Mapa */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <RiMapPin2Line className="text-accent" size={22} />
+          <h3 className="text-lg font-bold text-text-main">
+            Mapa do Trajeto
+          </h3>
         </div>
 
-        {/* Controles de Sentido (Adaptado da page.js para o estilo do HorariosTable) */}
-        <div className="bg-[var(--bg-card)] p-2 rounded-[var(--radius)] border border-[var(--border)] mb-4">
-          <div className="flex items-center gap-2">
-            <div className="flex-1 flex gap-2">
-              <button
-                onClick={() => setSentidoMapa("Ida")}
-                className={`flex-1 py-3 px-4 rounded-[calc(var(--radius)-4px)] text-sm font-bold transition-all flex items-center justify-center gap-2 border ${
-                  sentidoMapa === "Ida"
-                    ? "bg-blue-600/10 border-blue-600 text-blue-500 shadow-sm"
-                    : "bg-transparent border-transparent text-[var(--text-muted)] hover:bg-[var(--text-main)]/5"
+        {/* Controles de Sentido */}
+        <div className="bg-bg-input/60 p-1.5 rounded-radius border border-border">
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setSentidoMapa("Ida")}
+              className={`flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer ${sentidoMapa === "Ida"
+                  ? "bg-accent text-white"
+                  : "bg-transparent text-text-muted hover:bg-bg-card/60"
                 }`}
-              >
-                Ida <span className="text-lg">➝</span>
-              </button>
-              <button
-                onClick={() => setSentidoMapa("Volta")}
-                className={`flex-1 py-3 px-4 rounded-[calc(var(--radius)-4px)] text-sm font-bold transition-all flex items-center justify-center gap-2 border ${
-                  sentidoMapa === "Volta"
-                    ? "bg-orange-600/10 border-orange-600 text-orange-500 shadow-sm"
-                    : "bg-transparent border-transparent text-[var(--text-muted)] hover:bg-[var(--text-main)]/5"
+            >
+              <span>Ida</span>
+              <span>➝</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSentidoMapa("Volta")}
+              className={`flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer ${sentidoMapa === "Volta"
+                  ? "bg-primary text-white"
+                  : "bg-transparent text-text-muted hover:bg-bg-card/60"
                 }`}
-              >
-                <span className="text-lg">←</span> Volta
-              </button>
-            </div>
+            >
+              <span>←</span>
+              <span>Volta</span>
+            </button>
           </div>
         </div>
 
         {/* Componente do Mapa */}
-        <div className="h-[450px] w-full relative rounded-[var(--radius)] overflow-hidden border border-[var(--border)] shadow-lg bg-[var(--bg-card)]">
+        <div className="h-[420px] w-full relative rounded-radius overflow-hidden border border-border bg-bg-input">
           {loadingMap ? (
-             <div className="absolute inset-0 flex items-center justify-center bg-[var(--bg-card)] text-[var(--text-muted)]">
-                Carregando mapa...
-             </div>
+            <div className="absolute inset-0 flex items-center justify-center text-text-muted text-sm font-medium">
+              Carregando mapa...
+            </div>
           ) : (
             <MapaOnibus
               dadosGeoJSON={geoJsonData}
@@ -258,7 +262,6 @@ const HorariosTable = ({ dados, linhaSelecionada }) => {
           )}
         </div>
       </div>
-
     </div>
   );
 };

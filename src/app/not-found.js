@@ -1,74 +1,56 @@
 import Link from "next/link";
-import { RiBusWifiLine, RiHome4Line, RiSearchLine } from "@remixicon/react";
+import { RiBusWifiLine, RiSearchLine } from "@remixicon/react";
 import Image from "next/image";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
+    <main className="min-h-screen flex flex-col items-center justify-center p-4 text-center relative">
+      {/* Background sutil */}
+      <div className="fixed inset-0 -z-10 pointer-events-none">
+        <Image
+          src="/images/fortalezaMap.webp"
+          alt="Mapa de Fortaleza"
+          fill
+          priority
+          quality={85}
+          className="object-cover opacity-15 mix-blend-multiply"
+        />
+        <div className="absolute inset-0 bg-bg-page/85" />
+      </div>
 
-      {/* Background com Next/Image */}
-            <div className="fixed inset-0 -z-10">
-              <Image
-                src="/images/fortalezaMap.webp"
-                alt="Mapa de Fortaleza Background"
-                fill
-                priority
-                quality={100}
-                className="object-cover opacity-60"
-              />
-              {/* Overlay Escuro para legibilidade */}
-              <div className="absolute inset-0 bg-black/80" />
-            </div>
-      
-      {/* Card Centralizado com efeito Glass */}
-      <div>
-        
-        {/* Ícone de Alerta Animado */}
-        <div className="relative mb-8 inline-block">
-          <div className="absolute inset-0 bg-[var(--primary)] rounded-full animate-ping opacity-20"></div>
-          <div className="relative bg-[var(--bg-input)] p-6 rounded-full border border-[var(--primary)]/30">
-            <RiBusWifiLine size={64} className="text-[var(--primary)]" />
+      {/* Card Flat Centralizado */}
+      <div className="w-full max-w-lg bg-bg-card border-2 border-border rounded-radius p-8 md:p-10">
+        {/* Ícone de Alerta */}
+        <div className="relative mb-6 inline-flex items-center justify-center">
+          <div className="bg-primary/15 p-5 rounded-2xl border border-primary/30">
+            <RiBusWifiLine size={56} className="text-primary" />
           </div>
         </div>
 
-        {/* Título Impactante */}
-        <h1 className="text-6xl md:text-8xl font-bold text-[var(--text-main)] mb-2 tracking-tighter">
-          404
+        {/* Código de Erro */}
+        <span className="block text-sm font-bold uppercase tracking-widest text-secondary mb-1">
+          Erro 404 • Fora de Rota
+        </span>
+
+        {/* Título */}
+        <h1 className="text-2xl md:text-3xl font-bold text-text-main mb-3">
+          Você desceu no ponto errado!
         </h1>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-main)] mb-4">
-          Você desceu no ponto errado!
-        </h2>
-
-        {/* Texto Contextualizado */}
-        <p className="text-[var(--text-muted)] max-w-md mx-auto mb-10 text-lg leading-relaxed">
-          Essa rota não existe ou foi desativada. Parece que você tentou pegar um atalho que não está no nosso itinerário.
+        {/* Descrição */}
+        <p className="text-text-muted text-base leading-relaxed mb-8">
+          Essa página não existe ou foi desativada. Parece que você pegou um atalho que não está no nosso itinerário.
         </p>
 
-        {/* Ações */}
-        <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
-          <Link 
-            href="/" 
-            className="w-full sm:w-auto px-8 py-3 rounded-[var(--radius)] bg-[var(--primary)] text-white font-bold shadow-lg shadow-[var(--primary)]/20 hover:bg-[var(--primary-hover)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
-          >
-            <RiHome4Line size={20} />
-            Voltar ao Início
-          </Link>
-
-          <Link 
-            href="/" 
-            className="w-full sm:w-auto px-8 py-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-input)] text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:border-[var(--primary)] transition-all duration-300 flex items-center justify-center gap-2"
-          >
-            <RiSearchLine size={20} />
-            Buscar outra Linha
-          </Link>
-        </div>
-
-        {/* Detalhe de Rodapé Visual */}
-        <div className="mt-12 text-xs text-[var(--text-muted)] font-mono uppercase tracking-widest opacity-50">
-          Erro: ROUTE_NOT_FOUND_EXCEPTION
-        </div>
+        {/* Ação Principal */}
+        <Link
+          href="/"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-radius bg-primary text-white font-semibold hover:bg-primary-hover transition-colors"
+        >
+          <RiSearchLine size={20} />
+          Voltar e Buscar Linha
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }
