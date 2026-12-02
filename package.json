@@ -30,5 +30,11 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.7",
     "tailwindcss": "^4"
+  },
+  "allowScripts": {
+    "@tailwindcss/oxide@4.1.13": true,
+    "sharp@0.34.4": true,
+    "core-js@3.45.1": true,
+    "unrs-resolver@1.11.1": true
   }
 }
